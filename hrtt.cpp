@@ -8,25 +8,28 @@
 #include<windows.h>
 
 using namespace std;
-const int LANES=8;
+const int LANES=9;
 const int ROWS=8;
-struct letter {
-    int lane;
-    char key;
-    int row;
-};
 
+
+void random_num_generation (char grid[ROWS][LANES]) {
+    int num=0;
+    num=rand()%7;
+
+    char key[LANES]={'A','S','D','F','G','H','J','K','L'};
+    grid[ROWS-8][num]=key[num];
+
+}
 void gridstructure(char grid[ROWS][LANES]) {
 
-    string arr[8] = {"   | A | ", "S  | ", "D | ", " F | ", "J | ", "K  | ", "L | "};
+    string arr[9] = {"   | A | ", "   | S | ","   | D | ","   | F | ","   | G | ","   | H | ","   | J | ","   | K | ","   | L | " };
 
-    for (int i=0;i<8;i++) {
+    for (int i=0;i<9;i++) {
         cout<<arr[i];
     }
     cout<<endl;
     for (int i=0;i<ROWS;i++) {
-        for (int b=0;b<LANES-4;b++) {
-            grid[i][b]=' ';
+        for (int b=0;b<LANES;b++) {
             cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
 
         }
@@ -35,34 +38,21 @@ void gridstructure(char grid[ROWS][LANES]) {
     }
 
 }
- void random_num_generation (char grid[ROWS][LANES]) {
-    int num=0;
 
-for ( int b;b=1;) {
-    for (int i=0;i<LANES;i++) {
-        num = rand()%8;
-        Sleep(1000);
-        if (num==0)
-            grid[i][b]='A';
-       else  if (num==1)
-            grid[i][b]='S';
-      else   if (num==2)
-            grid[i][b]='D';
-      else   if (num==3)
-            grid[i][b]='F';
-     else    if (num==4)
-            grid[i][b]='J';
-     else    if (num==5)
-         grid[i][b]='K';
-        else  if (num==6)
-            grid[i][b]='L';
 
-    }
-}
-}
+
 int main() {
-    int count =0;
+
     char grid[ROWS][LANES];
+
+    for (int r = 0; r < ROWS; r++)
+        for (int c = 0; c < LANES; c++)
+            grid[r][c] = ' ';
+
+    srand(static_cast<unsigned int>(time(nullptr)));
+    //while (true) {
+        random_num_generation(grid);
+       // Sleep(1000);
+    //}
     gridstructure(grid);
-    random_num_generation(grid);
 }
