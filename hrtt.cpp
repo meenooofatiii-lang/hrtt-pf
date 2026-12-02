@@ -1,11 +1,12 @@
 #include<iostream>
 #include<conio.h>
-#include <cstdlib>
+ #include <cstdlib>
 #include<string>
 #include<cstring>
 #include<ctime>
 #include <iomanip>
 #include<windows.h>
+#include<stdlib.h>
 
 using namespace std;
 const int LANES=9;
@@ -34,6 +35,7 @@ void gridstructure(char grid[ROWS][LANES]) {
             cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
 
         }
+
         cout<<endl;
 
     }
@@ -50,9 +52,23 @@ void falling(char grid[ROWS][LANES]) {
         }
 
     }
-
 }
+// void falling(char grid[ROWS][LANES]) {
+//     for (int b =1; b<ROWS; b++) {
+//         for (int c = 0; c < LANES; c++) {
+//             if (grid[b+1][c] != ' ') {
+//                 grid[b+2][c] = grid[b+1][c];
+//                 grid[b+2][c ] = ' ';
+//             }
+//         }
+//     }
+// }
 
+void cls() {
+    for (int i = 0 ; i < 1000 ; i++) {
+        cout<<"\n\n\n\\n";
+    }
+}
 int main() {
 
     char grid[ROWS][LANES];
@@ -63,13 +79,13 @@ int main() {
     }
 
     while (true) {
-        system("cls");
+       system("cls");
         random_num_generation(grid);
-        gridstructure(grid);
+       gridstructure(grid);
         falling(grid);
         Sleep(500);
 
 
     }
-
+   // gridstructure(grid);
 }
