@@ -13,11 +13,12 @@ const int ROWS=8;
 
 
 void random_num_generation (char grid[ROWS][LANES]) {
-    int num=0;
-    num=rand()%7;
 
-    char key[LANES]={'A','S','D','F','G','H','J','K','L'};
-    grid[ROWS-8][num]=key[num];
+        int num=0;
+        num=rand()%9;
+
+        char key[LANES]={'A','S','D','F','G','H','J','K','L'};
+        grid[ROWS-8][num]=key[num];
 
 }
 void gridstructure(char grid[ROWS][LANES]) {
@@ -39,20 +40,36 @@ void gridstructure(char grid[ROWS][LANES]) {
 
 }
 
+void falling(char grid[ROWS][LANES]) {
+    for (int b = ROWS-1; b >0; b--) {
+        for (int c = 0; c < LANES; c++) {
+            if (grid[b-1][c] != ' ') {
+                grid[b][c] = grid[b-1][c];
+                grid[b-1][c ] = ' ';
+            }
+        }
 
+    }
+
+}
 
 int main() {
 
     char grid[ROWS][LANES];
 
-    for (int r = 0; r < ROWS; r++)
+    for (int r = 0; r <ROWS ; r++) {
         for (int c = 0; c < LANES; c++)
-            grid[r][c] = ' ';
+            grid[r][c]=' ';
+    }
 
-    srand(static_cast<unsigned int>(time(nullptr)));
-    //while (true) {
+    while (true) {
+        system("cls");
         random_num_generation(grid);
-       // Sleep(1000);
-    //}
-    gridstructure(grid);
+        gridstructure(grid);
+        falling(grid);
+        Sleep(500);
+
+
+    }
+
 }
