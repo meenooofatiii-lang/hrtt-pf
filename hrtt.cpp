@@ -42,33 +42,19 @@ void gridstructure(char grid[ROWS][LANES]) {
 
 }
 
-void falling(char grid[ROWS][LANES]) {
-    for (int b = ROWS-1; b >0; b--) {
-        for (int c = 0; c < LANES; c++) {
-            if (grid[b-1][c] != ' ') {
-                grid[b][c] = grid[b-1][c];
-                grid[b-1][c ] = ' ';
+ void  falling(char grid[ROWS][LANES]) {
+    for (int c = 0; c < LANES; c++) {
+        for (int b = 0; b < ROWS - 1; b++) {
+            if (grid[b][c] != ' ') {
+                grid[b+1][c] = grid[b][c];
+                grid[b][c] = ' ';
+                break;
             }
         }
-
     }
 }
-// void falling(char grid[ROWS][LANES]) {
-//     for (int b =1; b<ROWS; b++) {
-//         for (int c = 0; c < LANES; c++) {
-//             if (grid[b+1][c] != ' ') {
-//                 grid[b+2][c] = grid[b+1][c];
-//                 grid[b+2][c ] = ' ';
-//             }
-//         }
-//     }
-// }
 
-void cls() {
-    for (int i = 0 ; i < 1000 ; i++) {
-        cout<<"\n\n\n\\n";
-    }
-}
+
 int main() {
 
     char grid[ROWS][LANES];
@@ -87,5 +73,5 @@ int main() {
 
 
     }
-   // gridstructure(grid);
+
 }
