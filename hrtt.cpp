@@ -44,34 +44,63 @@ void gridstructure(char grid[ROWS][LANES]) {
 
  void  falling(char grid[ROWS][LANES]) {
     for (int c = 0; c < LANES; c++) {
-        for (int b = 0; b < ROWS - 1; b++) {
-            if (grid[b][c] != ' ') {
-                grid[b+1][c] = grid[b][c];
-                grid[b][c] = ' ';
+        for (int b = ROWS-1; b > 0; b--) {
+            if (grid[b-1][c] != ' ') {
+                grid[b][c] = grid[b-1][c];
+                grid[b-1][c] = ' ';
                 break;
             }
         }
     }
 }
+void title_display() {
+    cout << "|   |  _____  |\\   /| _____        ____   _____  |       |" << endl;
+    cout << "|   | |     | | \\ / | |            |   \\ |     | |   |   |" << endl;
+    cout << "|---| |     | |  |  | |____  ---   |___/ |     | |  / \\  |" << endl;
+    cout << "|   | |     | |     | |            |  \\  |     | | /   \\ |" << endl;
+    cout << "|   | |_____| |     | |____        |   \\ |_____| |/     \\|" << endl;
+    cout << endl;
+    cout << "_____  \\   /  ____   _____  |\\   |  _____        _____  _____  |      _____  _____" << endl;
+    cout << "  |     \\ /   |   \\    |    | \\  | |               |      |    |      |      |    " << endl;
+    cout << "  |      |    |___/    |    |  \\ | |  __   ---     |      |    |      |____  |____" << endl;
+    cout << "  |      |    |        |    |   \\| |   |           |      |    |      |          |" << endl;
+    cout << "  |      |    |      __|__  |    | |___|           |    __|__  |____  |____  ____|" << endl;
 
+    Sleep(2000);
+}
+void starting_timer () {
+
+    cout<<"staring in 3..."<<endl;
+    Sleep(800);
+    system("cls");
+
+    cout<<"staring in 2..."<<endl;
+    Sleep(800);
+    system("cls");
+
+    cout<<"staring in 1..."<<endl;
+    Sleep(800);
+    system("cls");
+
+
+}
 
 int main() {
+    title_display();
+    system("cls");
+    starting_timer();
 
     char grid[ROWS][LANES];
-
     for (int r = 0; r <ROWS ; r++) {
         for (int c = 0; c < LANES; c++)
             grid[r][c]=' ';
     }
-
-    while (true) {
-       system("cls");
+    while (true ){
+        system("cls");
         random_num_generation(grid);
-       gridstructure(grid);
+        gridstructure(grid);
         falling(grid);
-        Sleep(500);
-
-
+        Sleep(1000);
     }
-
 }
+
