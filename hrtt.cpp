@@ -12,8 +12,14 @@ using namespace std;
 const int LANES=9;
 const int ROWS=8;
 int count=0;
-int lives=3;
-
+char lives= 10;
+string heart[5] = {
+    " ** ** ",
+    "*******",
+    " ***** ",
+    "  ***  ",
+    "   *   "
+};
 
 void random_num_generation (char grid[ROWS][LANES]) {
 
@@ -37,7 +43,7 @@ void gridstructure(char grid[ROWS][LANES]) {
  for (int i=0;i<ROWS;i++) {
      for (int b=0;b<LANES;b++) {
          if (i==ROWS-1) {
-             cout<<setw(8)<<"_____";
+             cout<<setw(3)<<"_________";
          }
          else {
              cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
@@ -62,6 +68,7 @@ void  falling(char grid[ROWS][LANES]) {
                 lives--;
                 if (lives==0) {
                     break;
+                    exit(0);
                 }
 
             }
@@ -136,6 +143,8 @@ void input(char grid[ROWS][LANES]) {
                         if (grid[i][8]=='L') {
                             count++;
                             grid[i][8]=' ';}
+                    }else if (key=='q') {
+                        exit(0);
                     }
             }
                                                             }
@@ -173,6 +182,14 @@ void starting_timer () {
 void counting_scores () {
     cout<<setw(20)<<"score: "<<count<<endl;
 }
+void counting_lives () {
+    cout<<setw(20)<<"lives: "<<endl;
+    for (int row=0;row<5;row++) {
+        for (int i=0; i<=lives;i++) {
+            cout<<heart[row]<<" ";
+        }cout<<endl;
+    }
+}
 int main() {
     title_display();
     system("cls");
@@ -190,6 +207,7 @@ int main() {
         falling(grid);
         input(grid);
         counting_scores();
+        counting_lives();
         Sleep(1000);
     }
 }
