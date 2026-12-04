@@ -11,7 +11,8 @@
 using namespace std;
 const int LANES=9;
 const int ROWS=8;
-
+int count=0;
+int lives=3;
 
 void random_num_generation (char grid[ROWS][LANES]) {
 
@@ -32,7 +33,12 @@ void gridstructure(char grid[ROWS][LANES]) {
     cout<<endl;
     for (int i=0;i<ROWS;i++) {
         for (int b=0;b<LANES;b++) {
-            cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
+            if (i==ROWS-1) {
+                cout<<setw(3)<<"_________";
+            }
+            else {
+                cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
+            }
 
         }
 
@@ -42,17 +48,64 @@ void gridstructure(char grid[ROWS][LANES]) {
 
 }
 
- void  falling(char grid[ROWS][LANES]) {
+void  falling(char grid[ROWS][LANES]) {
     for (int c = 0; c < LANES; c++) {
-        for (int b = ROWS-1; b > 0; b--) {
-            if (grid[b-1][c] != ' ') {
-                grid[b][c] = grid[b-1][c];
-                grid[b-1][c] = ' ';
+        for (int b = 0; b < ROWS - 1; b++) {
+            if (grid[b][c] != ' ') {
+                grid[b+1][c] = grid[b][c];
+                grid[b][c] = ' ';
                 break;
+            }if (grid[ROWS][b]!=' ') {
+                lives--;
+                if (lives==0) {
+                    break;
+                }
+
+            }
+        }
+
+    }
+}
+
+void input(char grid[ROWS][LANES]) {
+    while (kbhit()) {
+
+        char key = getch();
+        for (int i=0;i<ROWS;i++) {
+            for (int b=0;b<LANES;b++){
+                if (b==0 && (  key=='a'|| key=='A')) {
+                    grid[i][0]=' ';
+                    count++;
+                } if (b==1 &&( key=='s'|| key=='S') ){
+                    grid[i][1]=' ';
+                    count++;
+                }if (b==2 &&( key=='d'|| key=='D')) {
+                    grid[i][2]=' ';
+                    count++;
+                }if (b==3 && (key=='F'|| key=='f') ){
+                    grid[i][3]=' ';
+                    count++;
+                }if (b==4 && (key=='G'|| key=='g')) {
+                    grid[i][4]=' ';
+                    count++;
+                }if (b==5 &&( key=='h'|| key=='H') ){
+                    grid[i][5]=' ';
+                    count++;
+                }if (b==6 && (key=='j'|| key=='J')) {
+                    grid[i][6]=' ';
+                    count++;
+                }if (b==7 && (key=='K'|| key=='k') ){
+                    grid[i][7]=' ';
+                    count++;
+                }if (b==8 && (key=='l'|| key=='L')) {
+                    grid[i][8]=' ';
+                    count++;
+                }
             }
         }
     }
 }
+
 void title_display() {
     cout << "|   |  _____  |\\   /| _____        ____   _____  |       |" << endl;
     cout << "|   | |     | | \\ / | |            |   \\ |     | |   |   |" << endl;
@@ -100,6 +153,7 @@ int main() {
         random_num_generation(grid);
         gridstructure(grid);
         falling(grid);
+        input(grid);
         Sleep(1000);
     }
 }
