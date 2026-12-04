@@ -14,6 +14,7 @@ const int ROWS=8;
 int count=0;
 int lives=3;
 
+
 void random_num_generation (char grid[ROWS][LANES]) {
 
         int num=0;
@@ -31,14 +32,16 @@ void gridstructure(char grid[ROWS][LANES]) {
         cout<<arr[i];
     }
     cout<<endl;
-    for (int i=0;i<ROWS;i++) {
-        for (int b=0;b<LANES;b++) {
-            if (i==ROWS-1) {
-                cout<<setw(3)<<"_________";
-            }
-            else {
-                cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
-            }
+
+
+ for (int i=0;i<ROWS;i++) {
+     for (int b=0;b<LANES;b++) {
+         if (i==ROWS-1) {
+             cout<<setw(8)<<"_____";
+         }
+         else {
+             cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
+         }
 
         }
 
@@ -72,40 +75,72 @@ void input(char grid[ROWS][LANES]) {
 
         char key = getch();
         for (int i=0;i<ROWS;i++) {
-            for (int b=0;b<LANES;b++){
-                if (b==0 && (  key=='a'|| key=='A')) {
-                    grid[i][0]=' ';
-                    count++;
-                } if (b==1 &&( key=='s'|| key=='S') ){
-                    grid[i][1]=' ';
-                    count++;
-                }if (b==2 &&( key=='d'|| key=='D')) {
-                    grid[i][2]=' ';
-                    count++;
-                }if (b==3 && (key=='F'|| key=='f') ){
-                    grid[i][3]=' ';
-                    count++;
-                }if (b==4 && (key=='G'|| key=='g')) {
-                    grid[i][4]=' ';
-                    count++;
-                }if (b==5 &&( key=='h'|| key=='H') ){
-                    grid[i][5]=' ';
-                    count++;
-                }if (b==6 && (key=='j'|| key=='J')) {
-                    grid[i][6]=' ';
-                    count++;
-                }if (b==7 && (key=='K'|| key=='k') ){
-                    grid[i][7]=' ';
-                    count++;
-                }if (b==8 && (key=='l'|| key=='L')) {
-                    grid[i][8]=' ';
-                    count++;
+            for (int b=0;b<LANES;b++) {
+                if (b==0 &&  key=='a'|| key=='A') {
+                    if (grid[i][0]=='A') {
+                        count++;
+                        grid[i][0]=' ';
+                    }
                 }
-            }
-        }
-    }
-}
 
+                else   if (b==1 &&  key=='s'|| key=='S') {
+                    if (grid[i][1]=='S') {
+                        count++;
+                        grid[i][1]=' ';
+                    }
+                }
+
+                else   if (b==2 &&  key=='d'|| key=='D'){
+                    if (grid[i][2]=='D') {
+                        count++;
+                        grid[i][2]=' ';
+                    }
+                }
+                else     if (b==3 &&  key=='f'|| key=='F') {
+                    if (grid[i][3]=='F') {
+                        count++;
+                        grid[i][3]=' ';
+                    }
+                }
+
+                else    if (b==4 &&  key=='g'|| key=='G'){
+                    if (grid[i][4]=='G') {
+                        count++;
+                        grid[i][4]=' ';
+                    }
+                }
+
+                else     if (b==5 &&  key=='h'|| key=='H') {
+                    if (grid[i][5]=='H') {
+                        count++;
+                        grid[i][5]=' ';
+                    }
+                }
+
+                else if (b==6 &&  key=='j'|| key=='J') {
+                    if (grid[i][6]=='J') {
+                        count++;
+                        grid[i][6]=' ';
+                    }
+                }
+
+
+                    else    if (b==7 &&  key=='k'|| key=='K') {
+                        if (grid[i][7]=='K') {
+                            count++;
+                            grid[i][7]=' ';
+                        }
+                    }
+
+                    else    if (b==8 &&  key=='l'|| key=='L') {
+                        if (grid[i][8]=='L') {
+                            count++;
+                            grid[i][8]=' ';}
+                    }
+            }
+                                                            }
+                                                    }
+                                            }
 void title_display() {
     cout << "|   |  _____  |\\   /| _____        ____   _____  |       |" << endl;
     cout << "|   | |     | | \\ / | |            |   \\ |     | |   |   |" << endl;
@@ -153,8 +188,8 @@ int main() {
         random_num_generation(grid);
         gridstructure(grid);
         falling(grid);
-        counting_scores();
         input(grid);
+        counting_scores();
         Sleep(1000);
     }
 }
