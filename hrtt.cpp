@@ -134,10 +134,10 @@ void starting_timer () {
     cout<<"staring in 1..."<<endl;
     Sleep(800);
     system("cls");
-
-
 }
-
+void counting_scores () {
+    cout<<setw(20)<<"score: "<<count<<endl;
+}
 int main() {
     title_display();
     system("cls");
@@ -153,6 +153,7 @@ int main() {
         random_num_generation(grid);
         gridstructure(grid);
         falling(grid);
+        counting_scores();
         input(grid);
         Sleep(1000);
     }
