@@ -14,11 +14,11 @@ const int ROWS=8;
 int count=0;
 int lives=10;
 int choice;
-
+int num =0;
 
 void random_num_generation (char grid[ROWS][LANES]) {
 
-        int num=0;
+
         num=rand()%9;
 
 
@@ -221,13 +221,10 @@ if (lives==0) {
     Sleep(2500);
     exit(0);
 }
-    cout<<endl;
-    cout<<endl;
-cout<<endl;
-    cout<<endl;
-        cout<<setw(20)<<"lives: "<<lives<<endl;
 
 }
+
+
 void show_menu () {
      system("cls");
     cout<<" The Game has 3 levels  : "<<endl;
@@ -235,12 +232,45 @@ void show_menu () {
     cout<<setw(10)<<" 1. easy "<<endl;
     cout<<setw(10)<<" 2. medium "<<endl;
     cout<<setw(10)<<" 3. hard "<<endl;
+    cout<<setw(10)<<" 4. monster level; "<<endl;
+
 
     cout<<"enter your  choice : ";
     cin>>choice;
 
 }
 
+void display_lives  () {
+        SetConsoleOutputCP(CP_UTF8);
+
+    if (lives==1)
+    cout <<setw(20)<<" lives :"<< "♥";
+    else if (lives==2)
+        cout <<setw(20)<<" lives :"<< " ♥ ♥ ";
+    else if (lives==3)
+        cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥  ";
+        else if (lives==4)
+            cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ";
+            else if (lives==5)
+                cout <<setw(20)<< " lives :"<<" ♥ ♥ ♥ ♥ ♥ ♥  ";
+                else if (lives==6)
+                    cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ♥ ";
+                    else if (lives==7)
+                        cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ♥  ";
+                        else if (lives==8)
+                            cout <<setw(20)<< " lives :"<<" ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥  ";
+                            else if (lives==9)
+                                cout <<setw(20)<< " lives :"<<" ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥  ";
+
+                            else if (lives==10)
+                                cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ";
+
+
+
+
+
+
+}
 int main() {
     title_display();
     show_menu();
@@ -266,7 +296,8 @@ int main() {
                 counting_lives(grid );
                 input(grid);
                 counting_scores();
-                Sleep(2500);
+                display_lives();
+                Sleep(2400);
 
 
             }
@@ -279,6 +310,7 @@ int main() {
                 counting_lives(grid );
                 input(grid);
                 counting_scores();
+                display_lives();
                 Sleep(1200);
             }
             break;
@@ -291,8 +323,28 @@ int main() {
                 counting_lives(grid );
                 input(grid);
                 counting_scores();
-                Sleep(500);
+                display_lives();
+                Sleep(550);
+
             }
+        case 4 :  while (true ) {
+            system("cls");
+            random_num_generation(grid);
+            gridstructure(grid);
+            falling(grid);
+            counting_lives(grid );
+            input(grid);
+            counting_scores();
+            display_lives();
+            if (num%2==0)
+                Sleep(490);
+            else if (num==0)
+                Sleep(700);
+            else
+                Sleep(200);
+        }
+
             break;
     }
 }
+
