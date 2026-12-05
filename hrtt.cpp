@@ -17,11 +17,7 @@ int choice;
 int num =0;
 
 void random_num_generation (char grid[ROWS][LANES]) {
-
-
         num=rand()%9;
-
-
         char key[LANES]={'A','S','D','F','G','H','J','K','L'};
         grid[ROWS-8][num]=key[num];
 
@@ -74,75 +70,85 @@ void input(char grid[ROWS][LANES]) {
 char key = getch();
         for (int i=ROWS-1;i>0;i--) {
             for (int b=0;b<LANES;b++) {
-                if (b==0 &&  key=='a'|| key=='A') {
+                if (b==0 && ( key=='a'|| key=='A')) {
                             if (grid[i][0]=='A') {
-                      if (grid[i-1][b]!= ' ')
+                      if (grid[i-1][b] == ' ')
                         count++;
                         grid[i][0]=' ';
+                                i=0;
                     }
                 }
 
                 else   if (b==1 && ( key=='s'|| key=='S') ){
                     if (grid[i][1]=='S') {
-                        if (grid[i-1][b]!= ' ')
+                        if (grid[i-1][b]== ' ')
                         count++;
                         grid[i][1]=' ';
+                        i=0;
                     }
                 }
 
                 else   if (b==2 && ( key=='d'|| key=='D')){
                     if (grid[i][2]=='D') {
-                        if (grid[i-1][b]!= ' ')
+                        if (grid[i-1][b]== ' ')
                         count++;
                         grid[i][2]=' ';
+                        i=0;
                     }
                 }
                 else     if  (b==3 &&  (key=='f'|| key=='F')) {
                     if (grid[i][3]=='F') {
-                        if (grid[i-1][b]!= ' ')
+                        if (grid[i-1][b]== ' ')
                         count++;
                         grid[i][3]=' ';
+                        i=0;
                     }
                 }
 
                 else    if  (b==4 &&  (key=='g'|| key=='G')){
                     if (grid[i][4]=='G') {
-                        if (grid[i-1][b]!= ' ')
+                        if (grid[i-1][b]== ' ')
                         count++;
                         grid[i][4]=' ';
+                        i=0;
                     }
                 }
 
                 else     if (b==5 && ( key=='h'|| key=='H')) {
                     if (grid[i][5]=='H') {
-                        if (grid[i-1][b]!= ' ')
+                        if (grid[i-1][b]== ' ')
                         count++;
                         grid[i][5]=' ';
+                        i=0;
                     }
                 }
 
                 else if (b==6 && ( key=='j'|| key=='J')) {
                     if (grid[i][6]=='J') {
-                        if (grid[i-1][b]!= ' ')
+                        if (grid[i-1][b]== ' ')
                         count++;
                         grid[i][6]=' ';
+                        i=0;
                     }
                 }
 
 
                 else    if (b==7 &&(  key=='k'|| key=='K')) {
                     if (grid[i][7]=='K') {
-                        if (grid[i-1][b]!= ' ')
+                        if (grid[i-1][b]== ' ')
                         count++;
                         grid[i][7]=' ';
+                        i=0;
                     }
                 }
 
                 else    if (b==8 && ( key=='l'|| key=='L')){
                     if (grid[i][8]=='L') {
-                        if (grid[i-1][b]!= ' ')
+                        if (grid[i-1][b]== ' ')
                         count++;
-                        grid[i][8]=' ';}
+                        grid[i][8]=' ';
+                        i=0;
+                    }
                 }else if (key=='q'|| key=='Q') {
                     system("cls");
                     cout<<setw(50)<<" YOUR SCORE IS "<<count;
@@ -180,15 +186,15 @@ void title_display() {
 }
 void starting_timer () {
 
-    cout<<"staring in 3..."<<endl;
+    cout<<"starting in 3..."<<endl;
     Sleep(800);
     system("cls");
 
-    cout<<"staring in 2..."<<endl;
+    cout<<"starting in 2..."<<endl;
     Sleep(800);
     system("cls");
 
-    cout<<"staring in 1..."<<endl;
+    cout<<"starting in 1..."<<endl;
     Sleep(800);
     system("cls");
 }
@@ -227,7 +233,7 @@ if (lives==0) {
 
 void show_menu () {
      system("cls");
-    cout<<" The Game has 3 levels  : "<<endl;
+    cout<<" The Game has 4 levels  : "<<endl;
 
     cout<<setw(10)<<" 1. easy "<<endl;
     cout<<setw(10)<<" 2. medium "<<endl;
@@ -252,9 +258,9 @@ void display_lives  () {
         else if (lives==4)
             cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ";
             else if (lives==5)
-                cout <<setw(20)<< " lives :"<<" ♥ ♥ ♥ ♥ ♥ ♥  ";
+                cout <<setw(20)<< " lives :"<<" ♥ ♥ ♥ ♥ ♥   ";
                 else if (lives==6)
-                    cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ♥ ";
+                    cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ";
                     else if (lives==7)
                         cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ♥  ";
                         else if (lives==8)
@@ -293,8 +299,8 @@ int main() {
                 random_num_generation(grid);
                 gridstructure(grid);
                 falling(grid);
-                counting_lives(grid );
                 input(grid);
+                counting_lives(grid );
                 counting_scores();
                 display_lives();
                 Sleep(2400);
@@ -307,8 +313,8 @@ int main() {
                 random_num_generation(grid);
                 gridstructure(grid);
                 falling(grid);
-                counting_lives(grid );
                 input(grid);
+                counting_lives(grid );
                 counting_scores();
                 display_lives();
                 Sleep(1200);
@@ -320,8 +326,9 @@ int main() {
                 random_num_generation(grid);
                 gridstructure(grid);
                 falling(grid);
-                counting_lives(grid );
+
                 input(grid);
+                counting_lives(grid );
                 counting_scores();
                 display_lives();
                 Sleep(550);
@@ -332,14 +339,12 @@ int main() {
             random_num_generation(grid);
             gridstructure(grid);
             falling(grid);
-            counting_lives(grid );
             input(grid);
+            counting_lives(grid );
             counting_scores();
             display_lives();
             if (num%2==0)
                 Sleep(490);
-            else if (num==0)
-                Sleep(700);
             else
                 Sleep(200);
         }
