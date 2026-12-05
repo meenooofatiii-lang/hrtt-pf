@@ -12,14 +12,8 @@ using namespace std;
 const int LANES=9;
 const int ROWS=8;
 int count=0;
-char lives= 10;
-string heart[5] = {
-    " ** ** ",
-    "*******",
-    " ***** ",
-    "  ***  ",
-    "   *   "
-};
+int lives=10;
+
 
 void random_num_generation (char grid[ROWS][LANES]) {
 
@@ -42,8 +36,8 @@ void gridstructure(char grid[ROWS][LANES]) {
 
  for (int i=0;i<ROWS;i++) {
      for (int b=0;b<LANES;b++) {
-         if (i==ROWS-1) {
-             cout<<setw(3)<<"_________";
+         if (i==ROWS) {
+             cout<<setw(3)<<"------"<<setw(5);
          }
          else {
              cout<<setw(5)<<" | "<<grid[i][b]<<" | ";
@@ -58,30 +52,25 @@ void gridstructure(char grid[ROWS][LANES]) {
 }
 
 void  falling(char grid[ROWS][LANES]) {
-    for (int c = 0; c < LANES; c++) {
-        for (int b = 0; b < ROWS - 1; b++) {
-            if (grid[b][c] != ' ') {
-                grid[b+1][c] = grid[b][c];
-                grid[b][c] = ' ';
-                break;
-            }if (grid[ROWS][b]!=' ') {
-                lives--;
-                if (lives==0) {
-                    break;
-                    exit(0);
-                }
+        for (int b = ROWS -1; b > 0; b--) {
+            for (int c = 0; c < LANES; c++) {
+            if (grid[b-1][c] != ' ') {
+                grid[b][c] = grid[b-1][c];
+                grid[b-1][c] = ' ';
+
+            }
 
             }
         }
 
     }
-}
+
 
 void input(char grid[ROWS][LANES]) {
     while (kbhit()) {
 
         char key = getch();
-        for (int i=0;i<ROWS;i++) {
+        for (int i=ROWS-1;i>0;i--) {
             for (int b=0;b<LANES;b++) {
                 if (b==0 &&  key=='a'|| key=='A') {
                     if (grid[i][0]=='A') {
@@ -90,41 +79,41 @@ void input(char grid[ROWS][LANES]) {
                     }
                 }
 
-                else   if (b==1 &&  key=='s'|| key=='S') {
+                else   if (b==1 && ( key=='s'|| key=='S') ){
                     if (grid[i][1]=='S') {
                         count++;
                         grid[i][1]=' ';
                     }
                 }
 
-                else   if (b==2 &&  key=='d'|| key=='D'){
+                else   if (b==2 && ( key=='d'|| key=='D')){
                     if (grid[i][2]=='D') {
                         count++;
                         grid[i][2]=' ';
                     }
                 }
-                else     if (b==3 &&  key=='f'|| key=='F') {
+                else     if  (b==3 &&  (key=='f'|| key=='F')) {
                     if (grid[i][3]=='F') {
                         count++;
                         grid[i][3]=' ';
                     }
                 }
 
-                else    if (b==4 &&  key=='g'|| key=='G'){
+                else    if  (b==4 &&  (key=='g'|| key=='G')){
                     if (grid[i][4]=='G') {
                         count++;
                         grid[i][4]=' ';
                     }
                 }
 
-                else     if (b==5 &&  key=='h'|| key=='H') {
+                else     if (b==5 && ( key=='h'|| key=='H')) {
                     if (grid[i][5]=='H') {
                         count++;
                         grid[i][5]=' ';
                     }
                 }
 
-                else if (b==6 &&  key=='j'|| key=='J') {
+                else if (b==6 && ( key=='j'|| key=='J')) {
                     if (grid[i][6]=='J') {
                         count++;
                         grid[i][6]=' ';
@@ -132,19 +121,31 @@ void input(char grid[ROWS][LANES]) {
                 }
 
 
-                    else    if (b==7 &&  key=='k'|| key=='K') {
-                        if (grid[i][7]=='K') {
-                            count++;
-                            grid[i][7]=' ';
-                        }
+                else    if (b==7 &&(  key=='k'|| key=='K')) {
+                    if (grid[i][7]=='K') {
+                        count++;
+                        grid[i][7]=' ';
                     }
+                }
 
-                    else    if (b==8 &&  key=='l'|| key=='L') {
-                        if (grid[i][8]=='L') {
-                            count++;
-                            grid[i][8]=' ';}
-                    }else if (key=='q') {
-                        exit(0);
+                else    if (b==8 && ( key=='l'|| key=='L')){
+                    if (grid[i][8]=='L') {
+                        count++;
+                        grid[i][8]=' ';}
+                }else if (key=='q'|| key=='Q') {
+                    system("cls");
+                    cout<<setw(50)<<" YOUR SCORE IS "<<count;
+                    system("cls");
+                        cout << " _____      /\\      |\\   /| _____        ____   |       |  _____  _____" << endl;
+                        cout << "|          /  \\     | \\ / | |           |    |  |   |   |  |       |   \\" << endl;
+                        cout << "|   __    /----\\    |  |  | |____       |    |  |  / \\  |  |____   |___/" << endl;
+                        cout << "|    |   /      \\   |     | |           |    |  | /   \\ |  |       |  \\" << endl;
+                        cout << "|____|  /        \\  |     | |____       |____|  |/     \\|  |____   |   \\" << endl;
+                        cout << endl;
+
+                        Sleep(2500);
+                    exit(0);
+
                     }
             }
                                                             }
@@ -164,6 +165,7 @@ void title_display() {
     cout << "  |      |    |      __|__  |    | |___|           |    __|__  |____  |____  ____|" << endl;
 
     Sleep(2000);
+    system("cls");
 }
 void starting_timer () {
 
@@ -181,19 +183,45 @@ void starting_timer () {
 }
 void counting_scores () {
     cout<<setw(20)<<"score: "<<count<<endl;
+
 }
-void counting_lives () {
-    cout<<setw(20)<<"lives: "<<endl;
-    for (int row=0;row<5;row++) {
-        for (int i=0; i<=lives;i++) {
-            cout<<heart[row]<<" ";
-        }cout<<endl;
-    }
+void counting_lives ( char  grid[ ROWS ][LANES]) {
+
+
+        for (int c = 0; c < LANES; c++)
+            if (grid[ROWS-1][c] != ' ') {
+                lives--;
+                grid[ROWS-1][c]=' ' ;
+
+            }
+if (lives==0) {
+    system("cls");
+    cout<<setw(50)<<" YOUR SCORE IS "<<count;
+    system("cls");
+
+
+        cout << " _____      /\\      |\\   /| _____        ____   |       |  _____  _____" << endl;
+        cout << "|          /  \\     | \\ / | |           |    |  |   |   |  |       |   \\" << endl;
+        cout << "|   __    /----\\    |  |  | |____       |    |  |  / \\  |  |____   |___/" << endl;
+        cout << "|    |   /      \\   |     | |           |    |  | /   \\ |  |       |  \\" << endl;
+        cout << "|____|  /        \\  |     | |____       |____|  |/     \\|  |____   |   \\" << endl;
+        cout << endl;
+
+    Sleep(2500);
+    exit(0);
 }
+    cout<<endl;
+    cout<<endl;
+cout<<endl;
+    cout<<endl;
+        cout<<setw(20)<<"lives: "<<lives<<endl;
+
+}
+
 int main() {
     title_display();
-    system("cls");
     starting_timer();
+    srand(static_cast<unsigned>(time(nullptr)));
 
     char grid[ROWS][LANES];
     for (int r = 0; r <ROWS ; r++) {
@@ -205,9 +233,9 @@ int main() {
         random_num_generation(grid);
         gridstructure(grid);
         falling(grid);
+        counting_lives(grid );
         input(grid);
         counting_scores();
-        counting_lives();
         Sleep(1000);
     }
 }
