@@ -15,6 +15,7 @@ int count=0;
 int lives=10;
 int choice;
 int num =0;
+int in_correct=0;
 
 void random_num_generation (char grid[ROWS][LANES]) {
         num=rand()%9;
@@ -200,6 +201,8 @@ void starting_timer () {
 }
 void counting_scores () {
     cout<<setw(20)<<"score: "<<count<<endl;
+    cout<<setw(20)<<"incorect : "<<in_correct<<endl;
+
 
 }
 void counting_lives ( char  grid[ ROWS ][LANES]) {
@@ -228,6 +231,44 @@ if (lives==0) {
     exit(0);
 }
 
+}
+void incorrect (char grid[ROWS][LANES]) {
+    while (kbhit()) {
+        char key = getch();
+        for (int i=ROWS-1;i>0;i--) {
+            for (int b=0;b<LANES;b++) {
+                if (b==0 && ( key!='a' && key!='A')) {
+                    in_correct++;
+                }
+                    if (b==1 && ( key!='s'&&  key!='S')) {
+                        in_correct++;
+                    }
+                        if (b==2 && ( key!='d'&& key!='D')) {
+                            in_correct++;
+                        }
+                            if (b==3 && ( key!='f'&& key!='F')) {
+                                in_correct++;
+                            }
+                                if (b==4 && ( key!='g'&& key!='G')) {
+                                    in_correct++;
+                                }
+                                    if (b==5 && ( key!='h'&& key!='H')) {
+                                        in_correct++;
+                                    }
+                                        if (b==6 && ( key!='j'&& key!='J')) {
+                                            in_correct++;
+                                        }
+                                            if (b==7  && ( key!='k'&& key!='K')) {
+                                                in_correct++;
+                                            }
+
+                                                if (b==8  && ( key!='l'&&  key!='L')) {
+                                                    in_correct++;
+
+                }
+            }
+        }
+    }
 }
 
 
@@ -271,8 +312,8 @@ void display_lives  () {
                             else if (lives==10)
                                 cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ";
 
-
-
+}
+void accuracy () {
 
 
 
@@ -303,7 +344,8 @@ int main() {
                 counting_lives(grid );
                 counting_scores();
                 display_lives();
-                Sleep(2400);
+                incorrect(grid );
+                Sleep(2300);
 
 
             }
@@ -317,6 +359,7 @@ int main() {
                 counting_lives(grid );
                 counting_scores();
                 display_lives();
+                incorrect(grid );
                 Sleep(1200);
             }
             break;
@@ -331,6 +374,7 @@ int main() {
                 counting_lives(grid );
                 counting_scores();
                 display_lives();
+                incorrect(grid );
                 Sleep(550);
 
             }
@@ -343,8 +387,9 @@ int main() {
             counting_lives(grid );
             counting_scores();
             display_lives();
+            incorrect(grid );
             if (num%2==0)
-                Sleep(490);
+                Sleep(450);
             else
                 Sleep(200);
         }
