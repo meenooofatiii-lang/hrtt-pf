@@ -21,12 +21,6 @@ int wcount=0;
 char key;
 float accuracy;
 
-void random_num_generation (char grid[ROWS][LANES]) {
-        num=rand()%9;
-        char key[LANES]={'A','S','D','F','G','H','J','K','L'};
-        grid[ROWS-8][num]=key[num];
-
-}
 void gridstructure(char grid[ROWS][LANES]) {
 
     string arr[9] = {"   | A | ", "   | S | ","   | D | ","   | F | ","   | G | ","   | H | ","   | J | ","   | K | ","   | L | " };
@@ -79,6 +73,7 @@ void input(char grid[ROWS][LANES]) {
                             if (grid[i][0]=='A') {
                       if (grid[i-1][b] == ' ')
                         count++;
+                                color = true;
                                 Beep(1000,150);
                         grid[i][0]=' ';
                                 i=0;
@@ -89,6 +84,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][1]=='S') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        color = true;
                         Beep(1000,150);
                         grid[i][1]=' ';
                         i=0;
@@ -108,6 +104,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][3]=='F') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        color = true;
                         Beep(1000,150);
                         grid[i][3]=' ';
                         i=0;
@@ -118,6 +115,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][4]=='G') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        color = true;
                         Beep(1000,150);
                         grid[i][4]=' ';
                         i=0;
@@ -128,6 +126,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][5]=='H') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        color = true;
                         Beep(1000,150);
                         grid[i][5]=' ';
                         i=0;
@@ -138,6 +137,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][6]=='J') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        color = true;
                         Beep(2000,100);
                         grid[i][6]=' ';
                         i=0;
@@ -149,6 +149,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][7]=='K') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        color = true;
                         Beep(1000,150);
                         grid[i][7]=' ';
                         i=0;
@@ -159,6 +160,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][8]=='L') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        color = true;
                         Beep(1000,150);
                         grid[i][8]=' ';
                         i=0;
@@ -264,33 +266,10 @@ void show_menu () {
 
 void display_lives  () {
         SetConsoleOutputCP(CP_UTF8);
-
-    if (lives==1)
-    cout <<setw(20)<<" lives :"<< "♥";
-    else if (lives==2)
-        cout <<setw(20)<<" lives :"<< " ♥ ♥ ";
-    else if (lives==3)
-        cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥  ";
-        else if (lives==4)
-            cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ";
-            else if (lives==5)
-                cout <<setw(20)<< " lives :"<<" ♥ ♥ ♥ ♥ ♥   ";
-                else if (lives==6)
-                    cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ";
-                    else if (lives==7)
-                        cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ♥  ";
-                        else if (lives==8)
-                            cout <<setw(20)<< " lives :"<<" ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥  ";
-                            else if (lives==9)
-                                cout <<setw(20)<< " lives :"<<" ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥  ";
-
-                            else if (lives==10)
-                                cout <<setw(20)<<" lives :"<< " ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ";
-
-
-
-
-
+cout<<setw(20)<<"lIVES:";
+    for (int i=0; i < lives; i++) {
+        cout<<" ♥";
+    }
 
 }
 void wrongkeys(char grid[ROWS][LANES]) {
@@ -332,68 +311,80 @@ int main() {
         case 1:
 
             while (true ) {
-                system("cls");
-                random_num_generation(grid);
-                gridstructure(grid);
-                falling(grid);
-                input(grid);
-                wrongkeys(grid);
-                accuracy_(grid);
-                counting_lives(grid );
-                counting_scores();
-                display_lives();
-                Sleep(2400);
+                if (count>=0 && count<=7) {
+                    system("cls");
+                    random_num_generation(grid);
+                    gridstructure(grid);
+                    falling(grid);
+                    input(grid);
+                    wrongkeys(grid);
+                    accuracy_(grid);
+                    counting_lives(grid );
+                    counting_scores();
+                    display_lives();
+                        Sleep(2400);
+                }
+               else if (count>8 && count<=15) {
+                   system("cls");
+                   random_num_generation(grid);
+                   gridstructure(grid);
+                   falling(grid);
+                   input(grid);
+                   wrongkeys(grid);
+                   accuracy_(grid);
+                   counting_lives(grid );
+                   counting_scores();
+
+                   display_lives();
+                   Sleep(1700);
+               }
+                else if(count>15 && count<=20) {
+                    system("cls");
+                    random_num_generation(grid);
+                    gridstructure(grid);
+                    falling(grid);
+                    input(grid);
+                    wrongkeys(grid);
+                    accuracy_(grid);
+                    counting_lives(grid );
+                    counting_scores();
+
+                    display_lives();
+                    Sleep(1100);
+                }
+                else if (count>20 && count <=25) {
+                    system("cls");
+                    random_num_generation(grid);
+                    gridstructure(grid);
+                    falling(grid);
+                    input(grid);
+                    wrongkeys(grid);
+                    accuracy_(grid);
+                    counting_lives(grid );
+                    counting_scores();
+
+                    display_lives();
+                    Sleep(700);
+                }
+                else if
+               (count>25 ) {
+                   system("cls");
+                   random_num_generation(grid);
+                   gridstructure(grid);
+                   falling(grid);
+                   input(grid);
+                   wrongkeys(grid);
+                   accuracy_(grid);
+                   counting_lives(grid );
+                   counting_scores();
+
+                   display_lives();
+                   Sleep(450);
+               }
 
 
             }
-        case 2:
-            while (true ) {
-                system("cls");
-                random_num_generation(grid);
-                gridstructure(grid);
-                falling(grid);
-                input(grid);
-                wrongkeys(grid);
-                accuracy_(grid);
-                counting_lives(grid );
-                counting_scores();
-                display_lives();
-                Sleep(1200);
-            }
 
-        case 3:
-            while (true ) {
-                system("cls");
-                random_num_generation(grid);
-                gridstructure(grid);
-                falling(grid);
-                input(grid);
-                wrongkeys(grid);
-                accuracy_(grid);
-                counting_lives(grid );
-                counting_scores();
-                display_lives();
-                Sleep(550);
-
-            }
-        case 4 :  while (true ) {
-            system("cls");
-            random_num_generation(grid);
-            gridstructure(grid);
-            falling(grid);
-            input(grid);
-            wrongkeys(grid);
-            accuracy_(grid);
-            counting_lives(grid );
-            counting_scores();
-            display_lives();
-            if (num%2==0)
-                Sleep(490);
-            else
-                Sleep(200);
-        }
-
-            break;
 
     }
 }
