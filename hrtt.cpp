@@ -8,6 +8,8 @@
 #include<windows.h>
 #include<stdlib.h>
 
+
+
 using namespace std;
 const int LANES=9;
 const int ROWS=8;
@@ -77,6 +79,7 @@ void input(char grid[ROWS][LANES]) {
                             if (grid[i][0]=='A') {
                       if (grid[i-1][b] == ' ')
                         count++;
+                                Beep(1000,150);
                         grid[i][0]=' ';
                                 i=0;
                     }
@@ -86,6 +89,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][1]=='S') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        Beep(1000,150);
                         grid[i][1]=' ';
                         i=0;
                     }
@@ -95,6 +99,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][2]=='D') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        Beep(1000,150);
                         grid[i][2]=' ';
                         i=0;
                     }
@@ -103,6 +108,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][3]=='F') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        Beep(1000,150);
                         grid[i][3]=' ';
                         i=0;
                     }
@@ -112,6 +118,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][4]=='G') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        Beep(1000,150);
                         grid[i][4]=' ';
                         i=0;
                     }
@@ -121,6 +128,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][5]=='H') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        Beep(1000,150);
                         grid[i][5]=' ';
                         i=0;
                     }
@@ -130,6 +138,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][6]=='J') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        Beep(2000,100);
                         grid[i][6]=' ';
                         i=0;
                     }
@@ -140,6 +149,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][7]=='K') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        Beep(1000,150);
                         grid[i][7]=' ';
                         i=0;
                     }
@@ -149,6 +159,7 @@ void input(char grid[ROWS][LANES]) {
                     if (grid[i][8]=='L') {
                         if (grid[i-1][b]== ' ')
                         count++;
+                        Beep(1000,150);
                         grid[i][8]=' ';
                         i=0;
                     }
@@ -218,7 +229,7 @@ if (lives==0) {
     system("cls");
     cout<<setw(50)<<" YOUR SCORE IS "<<count<<endl;
     cout<<setw(50)<<"INVALID KEYS:"<<wcount<<endl;
-    cout<<setw(50)<<"ACCURACY:"<<setprecision(1)<<accuracy<<endl;
+    cout<<setw(50)<<"ACCURACY:" << fixed << setprecision(2) << accuracy<<endl;
    Sleep(2500);
     system("cls");
 
@@ -293,13 +304,14 @@ void wrongkeys(char grid[ROWS][LANES]) {
             }
         }  if (correct==false) {
                     wcount++;
+            Beep(10,400);
                 }
 
 
     }
 
 void accuracy_(char grid[ROWS][LANES]) {
-    accuracy = (float)count / (count + wcount) * 100;
+    accuracy = ((float)count / (count + wcount)) * 100;
 }
 
 int main() {
@@ -348,7 +360,7 @@ int main() {
                 display_lives();
                 Sleep(1200);
             }
-            break;
+
         case 3:
             while (true ) {
                 system("cls");
@@ -382,6 +394,6 @@ int main() {
         }
 
             break;
+
     }
 }
-
