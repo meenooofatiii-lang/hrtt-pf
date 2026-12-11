@@ -17,6 +17,7 @@ int choice;
 int num =0;
 int wcount=0;
 char key;
+float accuracy;
 
 void random_num_generation (char grid[ROWS][LANES]) {
         num=rand()%9;
@@ -209,7 +210,7 @@ void counting_lives ( char  grid[ ROWS ][LANES]) {
 
         for (int c = 0; c < LANES; c++)
             if (grid[ROWS-1][c] != ' ') {
-                lives--;1
+                lives--;
                 grid[ROWS-1][c]=' ' ;
 
             }
@@ -217,6 +218,7 @@ if (lives==0) {
     system("cls");
     cout<<setw(50)<<" YOUR SCORE IS "<<count<<endl;
     cout<<setw(50)<<"INVALID KEYS:"<<wcount<<endl;
+    cout<<setw(50)<<"ACCURACY:"<<setprecision(1)<<accuracy<<endl;
    Sleep(2500);
     system("cls");
 
@@ -296,6 +298,10 @@ void wrongkeys(char grid[ROWS][LANES]) {
 
     }
 
+void accuracy_(char grid[ROWS][LANES]) {
+    accuracy = (float)count / (count + wcount) * 100;
+}
+
 int main() {
     title_display();
     show_menu();
@@ -320,6 +326,7 @@ int main() {
                 falling(grid);
                 input(grid);
                 wrongkeys(grid);
+                accuracy_(grid);
                 counting_lives(grid );
                 counting_scores();
                 display_lives();
@@ -335,6 +342,7 @@ int main() {
                 falling(grid);
                 input(grid);
                 wrongkeys(grid);
+                accuracy_(grid);
                 counting_lives(grid );
                 counting_scores();
                 display_lives();
@@ -347,9 +355,9 @@ int main() {
                 random_num_generation(grid);
                 gridstructure(grid);
                 falling(grid);
-
                 input(grid);
                 wrongkeys(grid);
+                accuracy_(grid);
                 counting_lives(grid );
                 counting_scores();
                 display_lives();
@@ -363,6 +371,7 @@ int main() {
             falling(grid);
             input(grid);
             wrongkeys(grid);
+            accuracy_(grid);
             counting_lives(grid );
             counting_scores();
             display_lives();
